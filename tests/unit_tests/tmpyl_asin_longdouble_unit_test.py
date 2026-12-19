@@ -17,8 +17,20 @@
 #   You should have received a copy of the GNU General Public License          #
 #   along with libtmpyl.  If not, see <https://www.gnu.org/licenses/>.         #
 ################################################################################
+#   Author:     Ryan Maguire                                                   #
+#   Date:       December 19, 2026.                                             #
+################################################################################
 """
-import numpy
+
+# pylint: disable = c-extension-no-member
 import tmpyl
-import timetest
-timetest.timetest(-1.0, 1.0, int(1E8), tmpyl.asin, numpy.arcsin)
+import unittests
+
+START = -1
+END = 1
+NUMBER = int(1E6)
+FUNC0 = tmpyl.asin
+FUNC1 = unittests.mpmath.asin
+DTYPE = unittests.numpy.longdouble
+
+unittests.unittest(START, END, NUMBER, FUNC0, FUNC1, dtype = DTYPE)

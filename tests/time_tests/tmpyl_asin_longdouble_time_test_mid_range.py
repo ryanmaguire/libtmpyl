@@ -18,11 +18,12 @@
 #   along with libtmpyl.  If not, see <https://www.gnu.org/licenses/>.         #
 ################################################################################
 #   Author:     Ryan Maguire                                                   #
-#   Date:       January 28, 2022.                                              #
+#   Date:       December 18, 2026.                                             #
 ################################################################################
 """
 
 import numpy
 import tmpyl
 import timetest
-timetest.timetest(-1.0, 1.0, int(1E8), tmpyl.acos, numpy.arccos)
+DTYPE = numpy.longdouble
+timetest.timetest(0.5, 0.75, int(1E8), tmpyl.asin, numpy.arcsin, dtype = DTYPE)

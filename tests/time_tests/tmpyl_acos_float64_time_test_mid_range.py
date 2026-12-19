@@ -18,15 +18,12 @@
 #   along with libtmpyl.  If not, see <https://www.gnu.org/licenses/>.         #
 ################################################################################
 #   Author:     Ryan Maguire                                                   #
-#   Date:       December 28, 2024.                                             #
+#   Date:       December 18, 2026.                                             #
 ################################################################################
 """
 
-# pylint: disable = c-extension-no-member
+import numpy
 import tmpyl
-import unittests
-
-START = -1
-END = 1
-NUMBER = int(1E5)
-unittests.unittest(START, END, NUMBER, tmpyl.asin, unittests.mpmath.asin)
+import timetest
+DTYPE = numpy.float64
+timetest.timetest(0.5, 0.75, int(1E8), tmpyl.acos, numpy.arccos, dtype = DTYPE)

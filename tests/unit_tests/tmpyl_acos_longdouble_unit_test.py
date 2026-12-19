@@ -18,7 +18,7 @@
 #   along with libtmpyl.  If not, see <https://www.gnu.org/licenses/>.         #
 ################################################################################
 #   Author:     Ryan Maguire                                                   #
-#   Date:       December 28, 2024.                                             #
+#   Date:       December 19, 2026.                                             #
 ################################################################################
 """
 
@@ -28,5 +28,9 @@ import unittests
 
 START = -1
 END = 1
-NUMBER = int(1E5)
-unittests.unittest(START, END, NUMBER, tmpyl.acos, unittests.mpmath.acos)
+NUMBER = int(1E6)
+FUNC0 = tmpyl.acos
+FUNC1 = unittests.mpmath.acos
+DTYPE = unittests.numpy.longdouble
+
+unittests.unittest(START, END, NUMBER, FUNC0, FUNC1, dtype = DTYPE)

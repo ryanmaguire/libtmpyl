@@ -55,14 +55,28 @@ except MyError:
 # 224 bits (octuple precision) is usually more than enough.
 mpmath.mp.prec = 224
 
+def numpy_to_string(val):
+    """
+        Converts a numpy value (float32, float64, longdouble) to a string
+        with 50 digits. This can then be fed into mpmath.
+    """
+    return numpy.format_float_scientific(
+        val, precision = 50, unique = False, trim = "k"
+    )
+
 def relative_error(answer, data):
     """
         Computes the relative error, |(answer - data) / answer|.
     """
 
     length = len(answer)
-    difference = [float(answer[ind] - data[ind]) for ind in range(length)]
-    return [abs(float(difference[ind]/answer[ind])) for ind in range(length)]
+    in_arr = [mpmath.mpf(numpy_to_string(val)) for val in data]
+    difference = [answer[ind] - in_arr[ind] for ind in range(length)]
+    return [
+        abs(float(difference[ind] / answer[ind]))
+        if answer[ind] != 0 else abs(float(difference[ind]))
+        for ind in range(length)
+    ]
 
 def rms(array):
     """
@@ -71,7 +85,7 @@ def rms(array):
     return numpy.sqrt(numpy.mean(numpy.square(array)))
 
 # Routine for comparing two functions.
-def unittest(start, end, number, func0, func1, toler = 2**-50):
+def unittest(start, end, number, func0, func1, dtype = numpy.float64):
     """
         Function:
             unittest
@@ -91,12 +105,14 @@ def unittest(start, end, number, func0, func1, toler = 2**-50):
         Outputs:
             None.
     """
-    arr = list(numpy.arange(start, end, (end - start) / number))
+    arr = numpy.linspace(start, end, number).astype(dtype)
+    toler = numpy.finfo(dtype).eps
 
     # tmpyl functions can handle lists.
     tmpyl_arr = func0(arr)
 
     # mpmath cannot.
+    arr = [numpy_to_string(val) for val in arr]
     other_arr = [func1(var) for var in arr]
 
     # Print the results.

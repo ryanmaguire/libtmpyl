@@ -38,7 +38,7 @@ except MyError:
     sys.exit("numpy not installed.")
 
 # Routine for comparing two functions.
-def timetest(start, end, number, func0, func1):
+def timetest(start, end, number, func0, func1, dtype = float):
     """
         Function:
             timetest
@@ -59,7 +59,7 @@ def timetest(start, end, number, func0, func1):
             None.
     """
 
-    arr = numpy.arange(start, end, (end - start)/number)
+    arr = numpy.linspace(start, end, number, dtype = dtype)
 
     start_time = time.time()
     tmpyl_arr = func0(arr)
